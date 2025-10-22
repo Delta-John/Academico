@@ -1,7 +1,13 @@
+using Academico.Data;
+using Microsoft.EntityFrameworkCore;
+
 var builder = WebApplication.CreateBuilder(args);
 
 // Add services to the container.
 builder.Services.AddControllersWithViews();
+
+var connectionString = builder.Configuration.GetConnectionString("MinhaConnection");
+builder.Services.AddDbContext<AcademicoContext>(Options => Options.UseSqlServer(connectionString));//isso significa 
 
 var app = builder.Build();
 
